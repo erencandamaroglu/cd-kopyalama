@@ -21,8 +21,11 @@ set "IS=%TEMP%\cdk-derleme"
   "%KOK%\main.py"
 if errorlevel 1 goto hata
 rmdir /s /q "%IS%" 2>nul
+rem Depodaki indirme kopyasi (README buraya baglanir); commit + push ile GitHub'a gider.
+if not exist "%KOK%\indir" mkdir "%KOK%\indir"
+copy /y "%KOK%\dist\CDKopyalayici.exe" "%KOK%\indir\CDKopyalayici.exe" >nul
 echo.
-echo Hazir: %KOK%\dist\CDKopyalayici.exe
+echo Hazir: %KOK%\dist\CDKopyalayici.exe ^(kopyasi: indir\CDKopyalayici.exe^)
 if not "%1"=="/sessiz" pause
 exit /b 0
 :hata

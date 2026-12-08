@@ -17,7 +17,7 @@ Takılan CD/DVD'yi seçilen klasöre kopyalar, kopyalama bitince diski çıkarı
 
 ## İndir (taşınabilir exe, kurulum yok)
 
-1. `CDKopyalayici.exe`'yi [son sürümden](https://github.com/erencandamaroglu/cd-kopyalama/releases/latest) indirin.
+1. **[CDKopyalayici.exe'yi indirin](https://github.com/erencandamaroglu/cd-kopyalama/raw/main/indir/CDKopyalayici.exe)** (yaklaşık 10 MB).
 2. İstediğiniz bir klasöre (USB bellek de olur) koyup çift tıklayın. Python gerekmez.
 3. Ayarlar exe'nin yanındaki `CdKopyalama_veri` klasöründe tutulur, yani exe ile birlikte taşınır. O klasöre yazılamıyorsa (ör. Program Files) `%USERPROFILE%\CdKopyalama` kullanılır.
 
@@ -65,7 +65,7 @@ python -B -m unittest discover -s tests -v
 
 Testler sahte bir sürücü kullanır, gerçek CD'ye dokunmaz.
 
-Taşınabilir exe'yi üretmek için `tools\exe_olustur.bat`'ı çalıştırın. Betik `requirements-derleme.txt`'teki PyInstaller'ı `.venv`'e kurar ve `dist\CDKopyalayici.exe` dosyasını yazar.
+Taşınabilir exe'yi üretmek için `tools\exe_olustur.bat`'ı çalıştırın. Betik `requirements-derleme.txt`'teki PyInstaller'ı `.venv`'e kurar, `dist\CDKopyalayici.exe` dosyasını yazar ve `indir\` klasörüne kopyalar (yukarıdaki indirme bağlantısı oraya gider).
 
 İkon `tools/ikon_olustur.py` ile çizilir. Bunun için Pillow gerekir, ama yalnızca ikonu yeniden üretmek için: `python tools\ikon_olustur.py`. Sonra masaüstü kısayolu için `kurulum.bat` bir kez yeniden çalıştırılır.
 

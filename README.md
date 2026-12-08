@@ -17,7 +17,7 @@ A simple Windows app that copies an inserted CD/DVD to a folder of your choice a
 
 ## Download (portable exe, no installation)
 
-1. Download `CDKopyalayici.exe` from the [latest release](https://github.com/erencandamaroglu/cd-kopyalama/releases/latest).
+1. **[Download CDKopyalayici.exe](https://github.com/erencandamaroglu/cd-kopyalama/raw/main/indir/CDKopyalayici.exe)** (about 10 MB).
 2. Put it in any folder (a USB stick works too) and double-click it. No Python is needed.
 3. Settings are kept in a `CdKopyalama_veri` folder next to the exe, so they travel with it. If that folder cannot be written (for example under Program Files), `%USERPROFILE%\CdKopyalama` is used.
 
@@ -65,7 +65,7 @@ python -B -m unittest discover -s tests -v
 
 The tests use a fake drive and never touch a real CD.
 
-To build the portable exe: run `tools\exe_olustur.bat`. It installs PyInstaller into `.venv` from `requirements-derleme.txt` and writes `dist\CDKopyalayici.exe`.
+To build the portable exe: run `tools\exe_olustur.bat`. It installs PyInstaller into `.venv` from `requirements-derleme.txt`, writes `dist\CDKopyalayici.exe` and copies it to `indir\` (the download link above points there).
 
 The icon is drawn by `tools/ikon_olustur.py`. It needs Pillow, but only to regenerate the icon: `python tools\ikon_olustur.py`.
 
