@@ -10,3 +10,8 @@ hafiza/
 versiyon/
 AGENTS.md
 CLAUDE.md
+
+# exe derleme ciktilari (exe GitHub Releases'e yuklenir)
+dist/
+build/
+*.spec

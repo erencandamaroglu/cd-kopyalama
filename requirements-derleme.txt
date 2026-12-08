@@ -1,0 +1,2 @@
+# Yalnızca taşınabilir exe üretmek için (tools\exe_olustur.bat); programın çalışması için gerekmez.
+pyinstaller>=6.10,<7

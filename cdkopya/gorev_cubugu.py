@@ -10,7 +10,7 @@ import os
 import sys
 from ctypes import HRESULT, POINTER, WINFUNCTYPE, Structure, byref, c_ubyte, c_ulong, c_ushort, c_void_p, c_wchar_p
 
-from .yollar import PROJE, yerel_ikon
+from .yollar import EXE, PROJE, yerel_ikon
 
 KIMLIK = "CdKopyalayici.Uygulama"
 
@@ -56,9 +56,12 @@ def pencereye_ikon_ver(hwnd, gorunen_ad="CD Kopyalayıcı"):
         fmt = _guid("{9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3}")  # PKEY_AppUserModel_*
         tamponlar = []
         # 2: yeniden açma komutu, 3: ikon, 4: görünen ad, 5: kimlik.
-        # baslat.bat sürücü harfiyle (Y:\...) verilir: cmd UNC klasörüne geçemez.
-        baslat = os.path.join(str(PROJE), "baslat.bat")
-        for pid, deger in ((2, f'{os.environ.get("ComSpec", "cmd.exe")} /c "{baslat}"'), (3, f"{yerel_ikon()},0"),
+        # exe kendini açar; Python'da baslat.bat sürücü harfiyle (Y:\...) verilir: cmd UNC klasörüne geçemez.
+        if EXE:
+            komut = f'"{sys.executable}"'
+        else:
+            komut = f'{os.environ.get("ComSpec", "cmd.exe")} /c "{os.path.join(str(PROJE), "baslat.bat")}"'
+        for pid, deger in ((2, komut), (3, f"{yerel_ikon()},0"),
                            (4, gorunen_ad), (5, KIMLIK)):
             tamponlar.append(ctypes.create_unicode_buffer(deger))
             deger_yaz(magaza, byref(_PROPERTYKEY(fmt, pid)),

@@ -69,6 +69,16 @@ class KopyalamaTesti(unittest.TestCase):
         self.assertEqual(kopya.parent, yollar.veri_klasoru())
         self.assertEqual(kopya.read_bytes(), yollar.IKON.read_bytes())
 
+    def test_exe_ayarlari_yaninda_tutar(self):
+        """Taşınabilir exe: CDKOPYA_VERI yoksa veri klasörü exe'nin yanındaki CdKopyalama_veri olur."""
+        exe_klasoru = Path(tempfile.mkdtemp(dir=GECICI))
+        eski = (yollar.EXE, sys.executable, os.environ.pop("CDKOPYA_VERI"))
+        yollar.EXE, sys.executable = True, str(exe_klasoru / "CDKopyalayici.exe")
+        try:
+            self.assertEqual(yollar.veri_klasoru(), exe_klasoru / "CdKopyalama_veri")
+        finally:
+            yollar.EXE, sys.executable, os.environ["CDKOPYA_VERI"] = eski
+
     def test_ayar_kaydedilir(self):
         yollar.ayar_yaz(hedef=r"C:\deneme")
         self.assertEqual(yollar.ayar_oku()["hedef"], r"C:\deneme")
